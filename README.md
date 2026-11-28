@@ -1,247 +1,223 @@
-<div align="center">
+# 🔗 Linkify
 
-# Linkify
+<p align="center">
+  <strong>A Simple, Fast & Powerful URL Shortener</strong>
+</p>
 
-### A clean, self-hosted URL shortener with analytics and an admin dashboard.
+<p align="center">
+  <a href="https://linkifypro.ethiodeploy.app">🌐 Live Demo</a> •
+  <a href="https://github.com/MRcodad/linkify">📦 GitHub Repository</a>
+</p>
 
-[![Node.js](https://img.shields.io/badge/Node.js-20%2B-43853d?logo=node.js&logoColor=white)](https://nodejs.org/)
-[![Express](https://img.shields.io/badge/Express-4.x-000000?logo=express&logoColor=white)](https://expressjs.com/)
-[![SQLite](https://img.shields.io/badge/Database-SQLite-003b57?logo=sqlite&logoColor=white)](https://www.sqlite.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-
-**Created by [MRcodad](https://github.com/MRcodad)**
-
-</div>
+<p align="center">
+  <img src="https://img.shields.io/badge/Node.js-22-339933?style=for-the-badge&logo=node.js&logoColor=white" alt="Node.js">
+  <img src="https://img.shields.io/badge/Docker-Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker">
+  <img src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge" alt="License">
+</p>
 
 ---
 
-## Overview
+## 🌍 Language / زبان
 
-Linkify is a lightweight URL-shortening application built with Node.js, Express, and SQLite. It lets visitors create short links, use custom aliases, generate QR codes, and optionally set expiration dates. A private admin dashboard provides tools to review and manage links.
+**[🇮🇷 فارسی](#-معرفی-linkify) | [🇬🇧 English](#-about-linkify)**
 
-It is designed to be straightforward to run locally or deploy on your own server, without requiring an external database service.
+---
 
-## Features
+# 🇮🇷 معرفی Linkify
 
-- **Short links:** generate compact random codes or choose a custom alias.
-- **Custom titles:** add a readable title to a link.
-- **Expiration:** optionally set a date and time after which a link expires.
-- **QR codes:** generate and download a PNG QR code for an active link.
-- **Click analytics:** view click totals, timestamps, referrers, and user-agent information.
-- **Admin dashboard:** sign in to search, inspect, enable, disable, and delete links.
-- **SQLite storage:** keep application data locally; no external database is required.
-- **Security basics:** Helmet headers, request rate limits, HTTP(S)-only destination validation, and session-based admin authentication.
-- **Docker support:** run the app with Docker Compose.
+**Linkify** یک ابزار کوتاه‌کننده لینک مدرن، سریع و کاربردی است که به شما امکان می‌دهد لینک‌های طولانی خود را به آدرس‌هایی کوتاه و قابل اشتراک‌گذاری تبدیل کنید.
 
-## Screenshots
+با رابط کاربری ساده و پنل مدیریت، می‌توانید لینک‌های خود را مدیریت کرده و آمار بازدید آن‌ها را بررسی کنید.
 
-### Home page
+### ✨ امکانات
 
-![Linkify home page](docs/screenshots/home.png)
+- 🔗 کوتاه کردن لینک‌های طولانی
+- 📊 مشاهده آمار کلیک و بازدید لینک‌ها
+- 📱 طراحی واکنش‌گرا برای موبایل و دسکتاپ
+- 🔐 پنل مدیریت اختصاصی
+- 📱 ساخت QR Code برای لینک‌ها
+- ⏳ امکان تعیین زمان انقضای لینک‌ها
+- ⚡ رابط کاربری سریع و ساده
+- 🐳 پشتیبانی از Docker
+- 💾 ذخیره‌سازی اطلاعات با SQLite
 
-### Features
+### 🚀 نسخه آنلاین
 
-![Linkify features section](docs/screenshots/features.png)
+می‌توانید بدون نصب برنامه از نسخه آنلاین Linkify استفاده کنید:
 
-## Tech stack
+**[ورود به Linkify](https://linkifypro.ethiodeploy.app/)**
 
-| Layer | Technology |
+### 🛠️ تکنولوژی‌های استفاده‌شده
+
+| فناوری | کاربرد |
 |---|---|
-| Runtime | Node.js 20+ |
-| Server | Express 4 |
-| Database | SQLite with better-sqlite3 |
-| Sessions | express-session + SQLite session store |
-| Security | Helmet, express-rate-limit, input validation |
-| QR generation | qrcode |
-| Containerization | Docker and Docker Compose |
+| Node.js | محیط اجرای برنامه |
+| Express.js | مدیریت سرور و API |
+| SQLite | ذخیره اطلاعات |
+| HTML / CSS / JavaScript | رابط کاربری |
+| Docker | استقرار و اجرای برنامه |
 
-## Requirements
+### 💻 نصب و اجرا
 
-- Node.js 20 or newer
-- npm 10 or newer
-- Git (for cloning the repository)
-
-## Quick start
-
-### 1. Get the source code
+ابتدا پروژه را دریافت کنید:
 
 ```bash
 git clone https://github.com/MRcodad/linkify.git
 cd linkify
 ```
 
-> If you choose a different repository name on GitHub, replace `linkify` in the clone URL and folder command with your actual repository name.
-
-### 2. Install dependencies
+وابستگی‌ها را نصب کنید:
 
 ```bash
 npm install
 ```
 
-### 3. Create your environment file
-
-macOS / Linux:
+فایل تنظیمات را از روی نمونه بسازید:
 
 ```bash
 cp .env.example .env
 ```
 
-Windows PowerShell:
+سپس مقادیر موردنیاز را در فایل `.env` تنظیم کنید:
 
-```powershell
-Copy-Item .env.example .env
+```env
+SESSION_SECRET=your_random_secret
+ADMIN_USERNAME=your_admin_username
+ADMIN_PASSWORD=your_secure_password
+BASE_URL=http://localhost:3000
 ```
 
-Open `.env` and set your own strong credentials and secret before running the app. Never publish this file.
-
-Generate a session secret with:
-
-```bash
-openssl rand -hex 32
-```
-
-### 4. Start Linkify
-
-Development mode:
-
-```bash
-npm run dev
-```
-
-Normal mode:
+برنامه را اجرا کنید:
 
 ```bash
 npm start
 ```
 
-Open these addresses in your browser:
+حالا برنامه در آدرس زیر در دسترس خواهد بود:
 
-- Main application: `http://localhost:3000`
-- Admin dashboard: `http://localhost:3000/admin.html`
+`http://localhost:3000`
 
-Sign in using the `ADMIN_USERNAME` and `ADMIN_PASSWORD` values configured in `.env`.
-
-## Environment configuration
-
-| Variable | Purpose | Default / example |
-|---|---|---|
-| `NODE_ENV` | Runtime environment | `development` |
-| `PORT` | HTTP port | `3000` |
-| `BASE_URL` | Public base URL used for generated short links | `http://localhost:3000` |
-| `SESSION_SECRET` | Signs admin session cookies | Replace with a long random value |
-| `ADMIN_USERNAME` | Admin dashboard username | `admin` in example |
-| `ADMIN_PASSWORD` | Admin dashboard password | Replace immediately |
-| `DATABASE_PATH` | SQLite database location | `./data/linkify.sqlite` |
-| `TRUST_PROXY` | Trust one reverse proxy when deployed behind one | `false` |
-
-For production, set `NODE_ENV=production`, use an HTTPS `BASE_URL`, and choose unique credentials and a strong `SESSION_SECRET`. Set `TRUST_PROXY=true` only when the app is behind a reverse proxy that you control.
-
-## API reference
-
-### Create a short link
-
-`POST /api/links`
-
-Example request:
-
-```json
-{
-  "url": "https://example.com/articles/a-long-page",
-  "customCode": "my-article",
-  "title": "My article",
-  "expiresAt": "2030-01-01T00:00:00.000Z"
-}
-```
-
-Only `url` is required. `customCode`, `title`, and `expiresAt` are optional.
-
-Example response:
-
-```json
-{
-  "code": "my-article",
-  "shortUrl": "https://short.example/my-article",
-  "originalUrl": "https://example.com/articles/a-long-page",
-  "expiresAt": "2030-01-01T00:00:00.000Z"
-}
-```
-
-### Other public endpoints
-
-| Method | Endpoint | Description |
-|---|---|---|
-| `GET` | `/api/health` | Health check |
-| `GET` | `/api/links/:code/qr` | Download a QR code PNG for an active, unexpired link |
-
-### Admin endpoints
-
-These endpoints require an authenticated admin session.
-
-| Method | Endpoint | Description |
-|---|---|---|
-| `POST` | `/api/admin/login` | Sign in |
-| `POST` | `/api/admin/logout` | Sign out |
-| `GET` | `/api/admin/me` | Check current session |
-| `GET` | `/api/admin/stats` | Read dashboard statistics |
-| `GET` | `/api/admin/links` | List links |
-| `PATCH` | `/api/admin/links/:id` | Enable or disable a link |
-| `DELETE` | `/api/admin/links/:id` | Delete a link |
-
-## Docker
-
-Create and configure `.env` first, then run:
+### 🐳 اجرای پروژه با Docker
 
 ```bash
 docker compose up -d --build
 ```
 
-View logs:
+### 🔒 امنیت
+
+- اطلاعات محرمانه خود را در مخزن GitHub قرار ندهید.
+- از رمز عبور قوی برای پنل مدیریت استفاده کنید.
+- برای اجرای عمومی، از HTTPS استفاده کنید.
+- برای حفظ اطلاعات SQLite در استقرار Docker، فضای ذخیره‌سازی دائمی تنظیم کنید.
+
+### 👨‍💻 توسعه‌دهنده
+
+**MRcodad**
+
+ساخته‌شده با ❤️ برای ساده‌تر کردن اشتراک‌گذاری لینک‌ها.
+
+---
+
+# 🇬🇧 About Linkify
+
+**Linkify** is a modern, fast, and easy-to-use URL shortener that transforms long URLs into short, shareable links.
+
+With its clean interface and administration dashboard, you can manage your shortened URLs and monitor their performance.
+
+### ✨ Features
+
+- 🔗 Shorten long URLs
+- 📊 Track link clicks and visits
+- 📱 Responsive design for mobile and desktop
+- 🔐 Dedicated admin dashboard
+- 📱 Generate QR codes for shortened URLs
+- ⏳ Set expiration dates for links
+- ⚡ Fast and user-friendly interface
+- 🐳 Docker support
+- 💾 SQLite database storage
+
+### 🚀 Live Demo
+
+Try Linkify online:
+
+**[Open Linkify](https://linkifypro.ethiodeploy.app/)**
+
+### 🛠️ Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| Node.js | Runtime environment |
+| Express.js | Backend framework |
+| SQLite | Database |
+| HTML / CSS / JavaScript | Frontend |
+| Docker | Deployment |
+
+### 💻 Installation
+
+Clone the repository:
 
 ```bash
-docker compose logs -f
+git clone https://github.com/MRcodad/linkify.git
+cd linkify
 ```
 
-The local `data/` directory is used for persistent SQLite data. Back it up regularly.
-
-## Production deployment notes
-
-For a VPS deployment:
-
-1. Install Node.js 20+ and Git.
-2. Clone the repository and run `npm ci --omit=dev` (after a lockfile has been generated and committed), or `npm install --omit=dev`.
-3. Create `.env` and configure production values.
-4. Run the application under a dedicated, unprivileged service account using systemd or another process manager.
-5. Put Nginx or Caddy in front of the Node.js process and enable HTTPS.
-6. If using a trusted reverse proxy, configure it to pass the original host and protocol, then set `TRUST_PROXY=true`.
-7. Ensure the service account can write to `data/`, and back up that directory.
-
-Do not expose the admin dashboard or production server without changing the example credentials and session secret.
-
-## Security and privacy
-
-- Use HTTPS for any public deployment.
-- Never commit `.env`, session secrets, credentials, or database files.
-- Use a unique, strong admin password and session secret.
-- The current rate limits are held in memory and are per application process. Multi-instance deployments should use a shared rate-limit store.
-- Click analytics stores referrer and user-agent information. Publish an appropriate privacy notice and follow the rules that apply to your deployment.
-- This project does not currently include abuse reporting, malware scanning, CAPTCHA, or automated phishing detection. Add suitable operational safeguards before accepting links from untrusted users.
-
-For security concerns, please do not post sensitive details in a public issue. Contact the maintainer through the [GitHub profile](https://github.com/MRcodad).
-
-## Development
+Install dependencies:
 
 ```bash
 npm install
-npm run check
-npm run dev
 ```
 
-## Author
+Create your environment file:
 
-**MRcodad** — AI Developer | Code • Build • Automate
+```bash
+cp .env.example .env
+```
 
-- GitHub: [@MRcodad](https://github.com/MRcodad)
+Configure the required environment variables:
 
-## License
+```env
+SESSION_SECRET=your_random_secret
+ADMIN_USERNAME=your_admin_username
+ADMIN_PASSWORD=your_secure_password
+BASE_URL=http://localhost:3000
+```
 
-This project is released under the MIT License. See [LICENSE](LICENSE) for details.
+Start the application:
+
+```bash
+npm start
+```
+
+The application will be available at:
+
+`http://localhost:3000`
+
+### 🐳 Docker Deployment
+
+```bash
+docker compose up -d --build
+```
+
+### 🔒 Security
+
+- Never commit sensitive credentials to GitHub.
+- Use a strong password for the admin dashboard.
+- Enable HTTPS for production deployments.
+- Configure persistent storage to protect SQLite data across deployments.
+
+### 👨‍💻 Developer
+
+**MRcodad**
+
+Built with ❤️ to make link sharing easier.
+
+---
+
+<p align="center">
+  <strong>Linkify — Short Links. Simple Sharing.</strong>
+</p>
+
+<p align="center">
+  🌐 <a href="https://linkifypro.ethiodeploy.app/">Website</a> •
+  💻 <a href="https://github.com/MRcodad/linkify">GitHub</a>
+</p>
