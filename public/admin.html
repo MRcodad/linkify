@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d1b"><title>Dashboard — Linkify</title><link rel="stylesheet" href="/styles.css"></head>
+<body class="admin-page">
+<nav class="nav wrap"><a class="brand" href="/">↗ linkify<span class="dot">.</span></a><div class="nav-right"><a href="/">← Public site</a><button id="logout" class="text-button hidden">Log out</button></div></nav>
+<main class="wrap dashboard">
+  <section id="login-view" class="login-card panel"><div class="eyebrow">PRIVATE WORKSPACE</div><h1>Welcome <span>back.</span></h1><p class="muted">Sign in to manage your short links and analytics.</p>
+    <form id="login-form"><label>Username<input id="username" autocomplete="username" required></label><label>Password<input id="password" type="password" autocomplete="current-password" required></label><button class="primary full" type="submit">Sign in →</button><p id="login-error" class="error"></p></form>
+  </section>
+  <section id="dashboard-view" class="hidden">
+    <div class="dash-heading"><div><div class="eyebrow">OVERVIEW</div><h1>Your <span>dashboard.</span></h1><p class="muted">A clear view of how your links are performing.</p></div><button class="ghost" id="refresh">↻ Refresh</button></div>
+    <div class="stats-grid"><article class="stat-card"><span>Total links</span><strong id="stat-links">—</strong><small>All created links</small></article><article class="stat-card"><span>Total clicks</span><strong id="stat-clicks">—</strong><small>Lifetime clicks</small></article><article class="stat-card"><span>Active links</span><strong id="stat-active">—</strong><small>Available to redirect</small></article><article class="stat-card"><span>Last 7 days</span><strong id="stat-week">—</strong><small>Recorded clicks</small></article></div>
+    <section class="panel table-panel"><div class="table-heading"><div><h2>Your links</h2><p class="muted">Manage, search, and remove short links.</p></div><input id="search-links" class="search" placeholder="Search links…"></div><div class="table-scroll"><table><thead><tr><th>SHORT LINK</th><th>DESTINATION</th><th>CLICKS</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="links-body"><tr><td colspan="5" class="empty">Loading links…</td></tr></tbody></table></div></section>
+    <section class="panel top-panel"><h2>Most popular</h2><div id="top-links" class="top-links"></div></section>
+  </section>
+</main><script src="/admin.js" defer></script></body></html>

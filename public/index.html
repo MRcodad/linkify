@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080d1b">
+  <meta name="description" content="Linkify turns long URLs into short, shareable links with useful analytics.">
+  <title>Linkify — Make every link count</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <nav class="nav wrap">
+    <a class="brand" href="/"><span class="brand-mark">↗</span> linkify<span class="dot">.</span></a>
+    <div class="nav-right"><a href="#features">Features</a><a href="/admin.html" class="nav-admin">Dashboard ↗</a></div>
+  </nav>
+  <main>
+    <section class="hero wrap">
+      <div class="eyebrow"><span class="pulse"></span> SIMPLE LINKS. SMARTER INSIGHTS.</div>
+      <h1>Make every link<br><span>count.</span></h1>
+      <p class="hero-copy">Shorten, share, and understand your links. One clean workspace for links that go further.</p>
+      <section class="shortener panel">
+        <form id="shorten-form">
+          <label for="url">Paste your long URL</label>
+          <div class="url-row"><span class="url-icon">↗</span><input id="url" name="url" type="url" placeholder="https://example.com/your/very/long/link" required maxlength="2048"><button type="submit" id="submit-btn">Shorten link <span>→</span></button></div>
+          <div class="optional-row">
+            <input id="custom-code" placeholder="Custom alias (optional)" maxlength="32">
+            <input id="title" placeholder="Link title (optional)" maxlength="100">
+            <input id="expires" type="datetime-local" aria-label="Expiration date (optional)">
+          </div>
+          <p class="hint">By creating a link, you confirm you have the right to share its destination.</p>
+        </form>
+        <div id="result" class="result hidden" aria-live="polite"></div>
+      </section>
+      <div class="trust-row"><span>✓ No account required</span><span>✓ Free and self-hostable</span><span>✓ Useful click insights</span></div>
+    </section>
+    <section class="features wrap" id="features">
+      <div class="section-heading"><span class="eyebrow">BUILT FOR SHARING</span><h2>Small links. <span>Big picture.</span></h2></div>
+      <div class="feature-grid">
+        <article class="feature-card"><div class="feature-icon">⌁</div><h3>Branded aliases</h3><p>Create memorable short links with custom aliases that are easy to recognize and share.</p></article>
+        <article class="feature-card"><div class="feature-icon">▥</div><h3>Click analytics</h3><p>See total clicks and recent activity from a private, simple admin dashboard.</p></article>
+        <article class="feature-card"><div class="feature-icon">▦</div><h3>QR codes</h3><p>Generate a downloadable QR code for any active short link in seconds.</p></article>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer"><a class="brand" href="/">↗ linkify<span class="dot">.</span></a><span>Self-hosted with care. © <span id="year"></span> Linkify</span></footer>
+  <script src="/app.js" defer></script>
+</body></html>
